@@ -1,6 +1,7 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { Suspense } from "react";
 import Image from "next/image";
 import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
@@ -61,7 +62,9 @@ export default function LoginPage() {
 				layout="fill"
 				objectFit="contain"
 			/>
-			<LoginForm onSubmit={onSubmit} />
+			<Suspense>
+				<LoginForm onSubmit={onSubmit} />
+			</Suspense>
 		</div>
 	);
 }

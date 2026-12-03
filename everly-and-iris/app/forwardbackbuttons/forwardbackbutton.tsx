@@ -9,7 +9,7 @@ export function ForwardButton() {
 			href=""
 			className="forward-button">
 			<div className="back-button forward-back-button">
-				<div className="back-button-text">Right</div>
+				<div className="forward-button-text">Right</div>
 				<Image
 					src={"/toucanRight.png"}
 					alt={"next page"}

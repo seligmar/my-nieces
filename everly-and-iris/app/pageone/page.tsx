@@ -1,12 +1,19 @@
 import Footer from "../footer/page";
 import Header from "../header/page";
+import PageContents from "../pagecontents/pagecontents";
 
 export default function PageOne() {
+	const page = (
+		<>
+			<div>The Story</div>
+			<div>Iris and Everly were cousins who loved one another very much.</div>
+		</>
+	);
 	return (
 		<>
 			<Header />
-			<div>The Story</div>
-			<div>Iris and Everly were cousins who loved one another very much.</div>
+			<PageContents pageContents={page} />
+
 			<Footer />
 		</>
 	);
