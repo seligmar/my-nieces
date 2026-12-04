@@ -2,7 +2,8 @@ import NextAuth from "next-auth";
 import { authConfig } from "./auth.config";
 import Credentials from "next-auth/providers/credentials";
 import { z } from "zod";
-import { EMAIL_ADDRESSES, password } from "./app/login/username";
+import bcrypt from 'bcrypt';
+import { EMAIL_ADDRESSES, password, AUTH_SECRET } from "./app/login/username";
 
 async function getUser(email: string): Promise<User | undefined> {
 	const userIndex = EMAIL_ADDRESSES.indexOf(email.toLowerCase());
@@ -26,6 +27,12 @@ export const { auth, signIn, signOut } = NextAuth({
 					const { email, password } = parsedCredentials.data;
 					const user = await getUser(email);
 					if (!user) return null;
+
+                 const passwordsMatch = await bcrypt.compare(password, user.password);
+ 
+          if (passwordsMatch) return user;
+        }
+
 				}
 			},
 		}),
