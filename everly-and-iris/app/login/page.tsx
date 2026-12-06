@@ -65,8 +65,6 @@ export default function LoginPage() {
 				src={"/blossoms.png"}
 				alt={"Almond Blossom, February 1890. Van Gogh Museum, Amsterdam"}
 				className="blossoms-image"
-				// width={undefined}
-				// height={undefined}
 				layout="fill"
 				objectFit="contain"
 			/>
