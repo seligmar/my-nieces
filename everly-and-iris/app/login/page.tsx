@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import Image from "next/image";
 import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
-import { username, password } from "./username";
+import { username, password, EMAIL_ADDRESSES } from "./username";
 import "./login.css";
 
 export default function LoginPage() {
@@ -17,8 +17,12 @@ export default function LoginPage() {
 		e.preventDefault();
 		const form = e.target;
 		const username1 = e.target["username"].value;
+		const user =
+			EMAIL_ADDRESSES.indexOf(username1) > 0
+				? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
+				: null;
 		const password1 = e.target["password"].value;
-		if (username1 !== username || password1 !== password) {
+		if (!user || password1 !== password) {
 			successToastAlert();
 		} else {
 			failToastAlert();
