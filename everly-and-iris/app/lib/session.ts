@@ -1,11 +1,14 @@
 import "server-only";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+//import { decrypt } from "@/app/lib/session";
 
 const secretKey = process.env.SESSION_SECRET;
 const encodedKey = new TextEncoder().encode(secretKey);
 
 export async function encrypt(payload: any) {
+	console.log(secretKey, encodedKey);
 	return new SignJWT(payload)
 		.setProtectedHeader({ alg: "HS256" })
 		.setIssuedAt()
@@ -35,4 +38,25 @@ export async function createSession(userId: string) {
 		sameSite: "lax",
 		path: "/",
 	});
+	//router.push("/home");
+}
+
+export async function updateSession() {
+	const session = (await cookies()).get("session")?.value;
+	const payload = await decrypt(session);
+	if (!session || !payload) {
+		return null;
+	}
+}
+
+const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+export async function deleteSession() {
+	const cookieStore = await cookies();
+	cookieStore.delete("session");
+}
+
+export async function logout() {
+	await deleteSession();
+	redirect("/login");
 }
