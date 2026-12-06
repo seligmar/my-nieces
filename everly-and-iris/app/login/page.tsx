@@ -23,9 +23,9 @@ export default function LoginPage() {
 				: null;
 		const password1 = e.target["password"].value;
 		if (!user || password1 !== password) {
-			successToastAlert();
-		} else {
 			failToastAlert();
+		} else {
+			successToastAlert();
 		}
 		form.reset();
 	}
