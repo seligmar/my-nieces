@@ -1,5 +1,4 @@
 "use client";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Suspense } from "react";
 import Image from "next/image";
@@ -7,17 +6,13 @@ import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
 import { username, password, EMAIL_ADDRESSES } from "./username";
 import "./login.css";
-///import { encrypt } from "../lib/session";
 import { redirect } from "next/navigation";
 
 export default function LoginPage() {
-	//const router = useRouter();
 	const [open, openToast] = useState<boolean>(false);
 	const [status, setStatus] = useState<string | undefined>(undefined);
 
 	function onSubmit(e: any) {
-		encrypt(e.target);
-		//return;
 		e.preventDefault();
 		const form = e.target;
 		const username1 = e.target["username"].value;
