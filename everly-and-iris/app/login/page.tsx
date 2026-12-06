@@ -17,8 +17,9 @@ export default function LoginPage() {
 		e.preventDefault();
 		const form = e.target;
 		const username1 = e.target["username"].value;
+		console.log(username1);
 		const user =
-			EMAIL_ADDRESSES.indexOf(username1) > 0
+			EMAIL_ADDRESSES.indexOf(username1) >= 0
 				? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
 				: null;
 		const password1 = e.target["password"].value;
