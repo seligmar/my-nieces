@@ -9,9 +9,13 @@
 
 // //import { decrypt } from "@/app/lib/session";
 
-// const secretKey = process.env.SESSION_SECRET;
-// const encodedKey = new TextEncoder().encode(secretKey);
+const secretKey = process.env.SESSION_SECRET;
+const encodedKey = new TextEncoder().encode(secretKey);
 
+const express = require("express");
+const jwt = require("jsonwebtoken");
+const bodyParser = require("body-parser");
+const app = express();
 // export async function encrypt(payload: any) {
 // 	console.log(secretKey, encodedKey);
 // 	return new SignJWT(payload)

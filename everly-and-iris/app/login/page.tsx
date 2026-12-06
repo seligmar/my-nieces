@@ -8,11 +8,15 @@ import { username, password, EMAIL_ADDRESSES } from "./username";
 import "./login.css";
 import { redirect } from "next/navigation";
 
+const secretKey = process.env.SESSION_SECRET;
+const encodedKey = new TextEncoder().encode(secretKey);
+
 export default function LoginPage() {
 	const [open, openToast] = useState<boolean>(false);
 	const [status, setStatus] = useState<string | undefined>(undefined);
 
 	function onSubmit(e: any) {
+		return;
 		e.preventDefault();
 		const form = e.target;
 		const username1 = e.target["username"].value;
