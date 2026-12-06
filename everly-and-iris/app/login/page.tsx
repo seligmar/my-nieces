@@ -1,19 +1,19 @@
-//"use client";
-//import { useRouter } from "next/navigation";
-//import { useState } from "react";
+"use client";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { Suspense } from "react";
 import Image from "next/image";
 import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
 import { username, password, EMAIL_ADDRESSES } from "./username";
 import "./login.css";
-import { encrypt } from "../lib/session";
+///import { encrypt } from "../lib/session";
 import { redirect } from "next/navigation";
 
 export default function LoginPage() {
 	//const router = useRouter();
-	// const [open, openToast] = useState<boolean>(false);
-	// const [status, setStatus] = useState<string | undefined>(undefined);
+	const [open, openToast] = useState<boolean>(false);
+	const [status, setStatus] = useState<string | undefined>(undefined);
 
 	function onSubmit(e: any) {
 		encrypt(e.target);
@@ -28,43 +28,43 @@ export default function LoginPage() {
 				: null;
 		const password1 = e.target["password"].value;
 		if (!user || password1 !== password) {
-			//	failToastAlert();
+			failToastAlert();
 		} else {
-			//	successToastAlert();
+			successToastAlert();
 		}
 		form.reset();
 	}
 
-	// function successToastAlert() {
-	// 	openToast(true);
-	// 	setStatus("failure");
-	// 	setTimeout(function () {
-	// 		closeToast();
-	// 	}, 7000);
-	// }
+	function successToastAlert() {
+		openToast(true);
+		setStatus("failure");
+		setTimeout(function () {
+			closeToast();
+		}, 7000);
+	}
 
-	// function failToastAlert() {
-	// 	openToast(true);
-	// 	setStatus("success");
-	// 	setTimeout(function () {
-	// 		closeToast();
-	// 		redirect("/home");
-	// 		//	router.push("/home");
-	// 	}, 7000);
-	// }
+	function failToastAlert() {
+		openToast(true);
+		setStatus("success");
+		setTimeout(function () {
+			closeToast();
+			redirect("/home");
+			//	router.push("/home");
+		}, 7000);
+	}
 
-	// function closeToast() {
-	// 	setStatus(undefined);
-	// 	openToast(false);
-	// }
+	function closeToast() {
+		setStatus(undefined);
+		openToast(false);
+	}
 
 	return (
 		<div className="almond-blossom login-background">
-			{/* <ToastAlert 
-			//	closeToast={closeToast}
-			//		open={open}
-			//	status={status}
-		//	/>*/}
+			<ToastAlert
+				closeToast={closeToast}
+				open={open}
+				status={status}
+			/>
 			<Image
 				// src='https://seligmar.github.io/robert-a-selig/route-map-vertical.jpg'
 				src={"/blossoms.png"}
