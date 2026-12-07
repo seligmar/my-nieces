@@ -16,12 +16,22 @@ import { redirect } from "next/navigation";
 
 const secretKey = process.env.SESSION_SECRET;
 
+// https://dev.to/leapcell/implementing-jwt-middleware-in-nextjs-a-complete-guide-to-auth-1b2d
+
 export default function LoginPage() {
 	const [open, openToast] = useState<boolean>(false);
 	const [status, setStatus] = useState<string | undefined>(undefined);
 
-	function onSubmit(e: any) {
+	async function onSubmit(e: any) {
 		e.preventDefault();
+
+		const response = await fetch("/api/routes", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ username, password }),
+		});
+
+		console.log("response?", response);
 		return;
 		const form = e.target;
 		const username1 = e.target["username"].value;
