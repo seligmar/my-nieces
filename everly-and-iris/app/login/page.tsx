@@ -25,7 +25,7 @@ export default function LoginPage() {
 	async function onSubmit(e: any) {
 		e.preventDefault();
 
-		const response = await fetch("./api/routes", {
+		const response = await fetch("../api/routes", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			// 	body: JSON.stringify({ username, password }),
