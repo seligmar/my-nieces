@@ -32,7 +32,14 @@ export default function LoginPage() {
 			body: JSON.stringify({ username, password }),
 		});
 
-		console.log("response?", response);
+		//	console.log("response this far?", response);
+		if (response.ok) {
+			redirect("/home"); // Redirect after successful login
+		} else {
+			const data = await response.json();
+			console.log("response error?", data);
+			console.error(data.error);
+		}
 		return;
 		const form = e.target;
 		const username1 = e.target["username"].value;

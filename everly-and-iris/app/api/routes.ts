@@ -2,7 +2,6 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { compare } from "bcryptjs";
 //import { User } from "@/types/user"; // Custom user type
-
 import { AUTH_SECRET, JWT_EXPIRES_IN, encodedKey } from "../login/username";
 
 interface User {
@@ -13,11 +12,11 @@ interface User {
 
 // Mock database users (actually need to connect to the database)
 const mockUsers: User[] = [
-	{ id: "1", username: "admin", password: "$2a$10$H6pXZpZ..." }, // Hashed password
+	{ id: "1", username: "admin", password: "$2a$10$H6pXZpZ" }, // Hashed password
 ];
 
 export async function POST(request: Request) {
-	console.log("do we get this far?", mockUsers);
+	console.log("do we get this far request?", request);
 
 	const { username, password } = await request.json();
 
@@ -52,6 +51,6 @@ export async function POST(request: Request) {
 		maxAge: Number(JWT_EXPIRES_IN),
 		path: "/",
 	});
-
+	console.log("do we get this far at all?");
 	return response;
 }
