@@ -6,7 +6,7 @@ import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
 import {
 	username,
-	password,
+	USER_PASSWORD,
 	EMAIL_ADDRESSES,
 	AUTH_SECRET,
 	encodedKey,
@@ -27,13 +27,13 @@ export default function LoginPage() {
 		e.preventDefault();
 
 		const form = e.target;
-		const username1 = e.target["username"].value;
-		console.log(username1);
-		const user =
-			EMAIL_ADDRESSES.indexOf(username1) >= 0
-				? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
-				: null;
-		const password1 = e.target["password"].value;
+		const username = e.target["username"].value.toLowerCase();
+		// console.log(username1);
+		// const user =
+		// 	EMAIL_ADDRESSES.indexOf(username1) >= 0
+		// 		? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
+		// 		: null;
+		const password = e.target["password"].value;
 
 		//	console.log(JSON.stringify({ username, password }));
 
@@ -55,11 +55,7 @@ export default function LoginPage() {
 				"Content-Type": "application/json",
 				Accept: "application/json",
 			},
-			// 	body: JSON.stringify({ username, password }),
-			body: JSON.stringify({
-				username: "admin",
-				password: "$2a$10$H6pXZpZ",
-			}),
+			body: JSON.stringify({ username, password }),
 		});
 
 		//{ id: "1", username: "admin", password: "$2a$10$H6pXZpZ" }
@@ -81,11 +77,11 @@ export default function LoginPage() {
 		// 		? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
 		// 		: null;
 		// const password1 = e.target["password"].value;
-		if (!user || password1 !== password) {
-			failToastAlert();
-		} else {
-			successToastAlert();
-		}
+		// 	if (!user || password1 !== password) {
+		// 		failToastAlert();
+		// 	} else {
+		// 		successToastAlert();
+		// 	}
 		form.reset();
 	}
 
