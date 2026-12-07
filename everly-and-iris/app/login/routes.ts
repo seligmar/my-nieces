@@ -1,11 +1,19 @@
 import { NextResponse } from "next/server";
-import jwt from "jsonwebtoken";
+//import jwt from "jsonwebtoken";
+//import * as jose from "jose";
+//import { SignJWT, jwtVerify } from "jose";
 import {
 	AUTH_SECRET,
 	EMAIL_ADDRESSES,
 	USER_PASSWORD,
 	JWT_EXPIRES_IN,
+	encodedKey,
 } from "./username";
+import { SignJWT } from "jose";
+
+// interface JwtPayload {
+// 	group: string;
+// }
 
 interface User {
 	id: string;
@@ -46,23 +54,31 @@ export default async function postUser(request: any) {
 
 	// console.log("do we get this far?");
 	// // Generate JWT
-	const token = jwt.sign(
-		{ userId: 10, username: username }, // The payload contains userid and username
-		AUTH_SECRET!,
-		{ expiresIn: JWT_EXPIRES_IN },
-	);
+	//Jwt
+	// 	const token = jwt.sign(
+	// const token = SignJWT.sign(
+	// 	{ userId: 10, username: username }, // The payload contains userid and username
+	// 	AUTH_SECRET!,
+	// 	{ expiresIn: JWT_EXPIRES_IN },
+	// );
+
+	const token = new SignJWT({ userId: 10, username: username })
+		.setProtectedHeader({ alg: "HS256" })
+		.setIssuedAt()
+		.setExpirationTime(JWT_EXPIRES_IN)
+		.sign(encodedKey);
 
 	console.log("token?", token);
 
 	// Set an HttpOnly Cookie (security attribute)
 	const response = NextResponse.json({ message: "Login successful" });
-	response.cookies.set("authToken", token, {
-		httpOnly: true,
-		secure: process.env.NODE_ENV === "production", // Enable HTTPS in the production environment
-		sameSite: "lax", // Prevent CSRF attacks
-		maxAge: Number(JWT_EXPIRES_IN),
-		path: "/",
-	});
+	// response.cookies.set("authToken", token, {
+	// 	httpOnly: true,
+	// 	secure: process.env.NODE_ENV === "production", // Enable HTTPS in the production environment
+	// 	sameSite: "lax", // Prevent CSRF attacks
+	// 	maxAge: Number(JWT_EXPIRES_IN),
+	// 	path: "/",
+	// });
 	console.log("do we get this far at all?");
 	return response;
 }
