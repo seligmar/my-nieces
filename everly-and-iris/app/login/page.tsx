@@ -13,6 +13,7 @@ import {
 } from "./username";
 import "./login.css";
 import { redirect } from "next/navigation";
+import postUser from "./routes";
 
 const secretKey = process.env.SESSION_SECRET;
 
@@ -25,27 +26,6 @@ export default function LoginPage() {
 	async function onSubmit(e: any) {
 		e.preventDefault();
 
-		// http://localhost
-		//const response = await fetch("../api/routes", {
-		const response = await fetch("/routes", {
-			method: "POST",
-			headers: {
-				"Content-Type": "application/json",
-				Accept: "application/json",
-			},
-			// 	body: JSON.stringify({ username, password }),
-			body: JSON.stringify({ username, password }),
-		});
-
-		console.log("response this far?", response);
-		// if (response.ok) {
-		// 	redirect("/home"); // Redirect after successful login
-		// } else {
-		// 	const data = await response.json();
-		// 	console.log("response error?", data);
-		// 	console.error(data.error);
-		// }
-		return;
 		const form = e.target;
 		const username1 = e.target["username"].value;
 		console.log(username1);
@@ -54,6 +34,53 @@ export default function LoginPage() {
 				? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
 				: null;
 		const password1 = e.target["password"].value;
+
+		//	console.log(JSON.stringify({ username, password }));
+
+		// http://localhost
+		//const response = await fetch("../api/routes", {
+		// const response = await fetch("/routes", {
+		// 	method: "POST",
+		// 	headers: {
+		// 		"Content-Type": "application/json",
+		// 		////	Accept: "application/json",
+		// 	},
+		// 	// 	body: JSON.stringify({ username, password }),
+		// 	body: JSON.stringify({ username, password }),
+		// });
+
+		const response = await postUser({
+			method: "POST",
+			headers: {
+				"Content-Type": "application/json",
+				Accept: "application/json",
+			},
+			// 	body: JSON.stringify({ username, password }),
+			body: JSON.stringify({
+				username: "admin",
+				password: "$2a$10$H6pXZpZ",
+			}),
+		});
+
+		//{ id: "1", username: "admin", password: "$2a$10$H6pXZpZ" }
+
+		console.log("response this far on login page?", response);
+		// if (response.ok) {
+		// 	redirect("/home"); // Redirect after successful login
+		// } else {
+		// 	const data = await response.json();
+		// 	console.log("response error?", data);
+		// 	console.error(data.error);
+		// }
+		return;
+		// const form = e.target;
+		// const username1 = e.target["username"].value;
+		// console.log(username1);
+		// const user =
+		// 	EMAIL_ADDRESSES.indexOf(username1) >= 0
+		// 		? EMAIL_ADDRESSES[EMAIL_ADDRESSES.indexOf(username1)]
+		// 		: null;
+		// const password1 = e.target["password"].value;
 		if (!user || password1 !== password) {
 			failToastAlert();
 		} else {

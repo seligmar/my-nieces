@@ -30,7 +30,7 @@
 		".next/dev/types/**/*.ts",
 		"**/*.mts",
 		"auth.config.ts",
-		"routes.ts"
+		"app/login/routes.ts"
 	],
 	"exclude": ["node_modules"]
 }
