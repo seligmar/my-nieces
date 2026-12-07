@@ -4,20 +4,25 @@ import { Suspense } from "react";
 import Image from "next/image";
 import LoginForm from "./loginForm";
 import ToastAlert from "./toastAlert";
-import { username, password, EMAIL_ADDRESSES } from "./username";
+import {
+	username,
+	password,
+	EMAIL_ADDRESSES,
+	AUTH_SECRET,
+	encodedKey,
+} from "./username";
 import "./login.css";
 import { redirect } from "next/navigation";
 
 const secretKey = process.env.SESSION_SECRET;
-const encodedKey = new TextEncoder().encode(secretKey);
 
 export default function LoginPage() {
 	const [open, openToast] = useState<boolean>(false);
 	const [status, setStatus] = useState<string | undefined>(undefined);
 
 	function onSubmit(e: any) {
-		return;
 		e.preventDefault();
+		return;
 		const form = e.target;
 		const username1 = e.target["username"].value;
 		console.log(username1);
@@ -71,6 +76,7 @@ export default function LoginPage() {
 				className="blossoms-image"
 				layout="fill"
 				objectFit="contain"
+				loading="eager"
 			/>
 			<Suspense>
 				<LoginForm onSubmit={onSubmit} />
