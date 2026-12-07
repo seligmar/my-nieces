@@ -25,21 +25,26 @@ export default function LoginPage() {
 	async function onSubmit(e: any) {
 		e.preventDefault();
 
-		const response = await fetch("../api/routes", {
+		// http://localhost
+		//const response = await fetch("../api/routes", {
+		const response = await fetch("/routes", {
 			method: "POST",
-			headers: { "Content-Type": "application/json" },
+			headers: {
+				"Content-Type": "application/json",
+				Accept: "application/json",
+			},
 			// 	body: JSON.stringify({ username, password }),
 			body: JSON.stringify({ username, password }),
 		});
 
-		//	console.log("response this far?", response);
-		if (response.ok) {
-			redirect("/home"); // Redirect after successful login
-		} else {
-			const data = await response.json();
-			console.log("response error?", data);
-			console.error(data.error);
-		}
+		console.log("response this far?", response);
+		// if (response.ok) {
+		// 	redirect("/home"); // Redirect after successful login
+		// } else {
+		// 	const data = await response.json();
+		// 	console.log("response error?", data);
+		// 	console.error(data.error);
+		// }
 		return;
 		const form = e.target;
 		const username1 = e.target["username"].value;

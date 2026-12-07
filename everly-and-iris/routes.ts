@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import jwt from "jsonwebtoken";
 import { compare } from "bcryptjs";
 //import { User } from "@/types/user"; // Custom user type
-import { AUTH_SECRET, JWT_EXPIRES_IN, encodedKey } from "../login/username";
+import { AUTH_SECRET, JWT_EXPIRES_IN, encodedKey } from "./app/login/username";
 
 interface User {
 	id: string;
@@ -44,13 +44,13 @@ export async function POST(request: Request) {
 
 	// Set an HttpOnly Cookie (security attribute)
 	const response = NextResponse.json({ message: "Login successful" });
-	response.cookies.set("authToken", token, {
-		httpOnly: true,
-		secure: process.env.NODE_ENV === "production", // Enable HTTPS in the production environment
-		sameSite: "lax", // Prevent CSRF attacks
-		maxAge: Number(JWT_EXPIRES_IN),
-		path: "/",
-	});
+	// response.cookies.set("authToken", token, {
+	// 	httpOnly: true,
+	// 	secure: process.env.NODE_ENV === "production", // Enable HTTPS in the production environment
+	// 	sameSite: "lax", // Prevent CSRF attacks
+	// 	maxAge: Number(JWT_EXPIRES_IN),
+	// 	path: "/",
+	// });
 	console.log("do we get this far at all?");
 	return response;
 }
