@@ -3,6 +3,8 @@ import jwt from "jsonwebtoken";
 import { compare } from "bcryptjs";
 //import { User } from "@/types/user"; // Custom user type
 
+import { AUTH_SECRET, JWT_EXPIRES_IN, encodedKey } from "../login/username";
+
 interface User {
 	id: string;
 	username: string;
@@ -15,9 +17,11 @@ const mockUsers: User[] = [
 ];
 
 export async function POST(request: Request) {
+	console.log("do we get this far?", mockUsers);
+
 	const { username, password } = await request.json();
 
-	console.log("do we get this far?");
+	console.log("do we get this far?", mockUsers);
 
 	// Find the user
 	const user = mockUsers.find((u) => u.username === username);
@@ -35,8 +39,8 @@ export async function POST(request: Request) {
 	// Generate JWT
 	const token = jwt.sign(
 		{ userId: user.id, username: user.username }, // The payload contains userid and username
-		process.env.JWT_SECRET!,
-		{ expiresIn: process.env.JWT_EXPIRES_IN },
+		AUTH_SECRET!,
+		{ expiresIn: JWT_EXPIRES_IN },
 	);
 
 	// Set an HttpOnly Cookie (security attribute)
@@ -45,7 +49,7 @@ export async function POST(request: Request) {
 		httpOnly: true,
 		secure: process.env.NODE_ENV === "production", // Enable HTTPS in the production environment
 		sameSite: "lax", // Prevent CSRF attacks
-		maxAge: Number(process.env.JWT_EXPIRES_IN),
+		maxAge: Number(JWT_EXPIRES_IN),
 		path: "/",
 	});
 
